@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"> 
+  <head> 
+    <meta charset="UTF-8" /> 
+    <title>Class 3 - jQuery</title> 
+    <script src="https://www.cs.kent.ac.uk/people/staff/pjr/jquery-4.0.0.js"></script> 
+    <script>
+	  $(document).ready(function() {
+        let lastClicked = "";
+        let value = 0;
+
+        $("td").css("background-color", "yellow");
+        $("th").css("background-color", "lightblue");
+
+
+
+        $("td").on("mouseenter", function() {
+          $(this).css("color", "green")
+        })
+
+        $("td").on("mouseleave", function() {
+          $(this).css("color", "black")
+        })
+
+        $("td").on("click", function() {
+          if (lastClicked != "") {
+            $(lastClicked).css("background-color", "yellow")
+          }
+
+          lastClicked = "#" + $(this).get(0).id
+          $(this).css("background-color", "pink")
+          console.log(lastClicked)
+        })
+
+        $("#inputNumber").on("keyup", function(event) {
+          value = event.target.value;
+          $("#message").text(lastClicked + " " + event.target.value)
+        })
+
+        $("#addButton").on("click", function() {
+          $(lastClicked).text(value)
+        })
+
+      })
+
+
+    </script>
+  </head> 
+  <body> 
+    <h1>COMP5008 Class 3: JQuery</h1> 
+    <p>Adding numbers to a grid</p> 
+    <table> 
+      <tbody> 
+        <tr> 
+          <th>Column 1</th> 
+          <th>Column 2</th> 
+          <th>Column 3</th> 
+        </tr> 
+        <tr> 
+          <td id="x0y0">0</td> 
+          <td id="x1y0">0</td> 
+          <td id="x2y0">0</td> 
+        </tr> 
+        <tr> 
+          <td id="x0y1">0</td> 
+          <td id="x1y1">0</td> 
+          <td id="x2y1">0</td> 
+        </tr> 
+        <tr> 
+          <td id="x0y2">0</td> 
+          <td id="x1y2">0</td> 
+          <td id="x2y2">0</td> 
+        </tr> 
+      </tbody> 
+    </table> 
+    <br /> 
+    <form> <label for="inputNumber">Number:</label> 
+      <input type="text" id="inputNumber" size="6" name="inputNumber" /> 
+    </form> 
+    <br /> <button id="addButton">Add Value</button> 
+    <p id="message"></p>  
+  </body>
+</html>
